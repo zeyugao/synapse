@@ -1233,6 +1233,7 @@ func (s *Server) Start(host string, port string) error {
 	http.HandleFunc("/getclient", s.handleGetClient)
 	http.HandleFunc("/", s.handleIndex)
 	http.HandleFunc("/version", s.handleGetServerVersion)
+	http.HandleFunc("/metrics", s.handleMetrics)
 	http.HandleFunc("/run", s.oneKeyScript)
 	return http.ListenAndServe(host+":"+port, nil)
 }
