@@ -168,6 +168,23 @@ curl http://synapse-server:8080/v1/models \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
+### Metrics
+
+`GET /metrics` returns the server's load in the Prometheus text format, so routers that
+balance across vLLM engines (for example vLLM production-stack) can scrape Synapse like
+any other engine:
+
+```
+vllm:num_requests_running 5      # forwarded to a client, not finished yet
+vllm:num_requests_waiting 0      # Synapse does not queue requests
+synapse_clients_connected 2
+synapse_requests_in_flight 5
+synapse_models_registered 3
+```
+
+The endpoint needs no API key, like vLLM's own `/metrics`, so it only reports aggregate
+counts: no model names, client IDs or groups.
+
 ## License
 
 MIT
